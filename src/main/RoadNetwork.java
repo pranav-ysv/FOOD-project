@@ -14,6 +14,7 @@ public class RoadNetwork {
     //added these to import the lists and to loop through them later
     private ArrayList<Road> roads;
     private ArrayList<BlockGroup> blockGroups;
+    private Intersection hospital;
 
     //starts with an empty road network
     //constructor
@@ -75,29 +76,70 @@ public class RoadNetwork {
         while (sc.hasNextLine()) {
             String line = sc.nextLine();
             String[] parts = line.split(",");
-            string id = parts[0];
+            String id = parts[0];
             int population = Integer.parseInt(parts[1]);
+            double lat = Double.parseDouble(parts[2]);
+            double lon = Double.parseDouble(parts[3]);
 
-            long fromId = Long.parseLong(parts[0]);
-            long toId = Long.parseLong(parts[1]);
-            double length = Double.parseDouble(parts[2]);
-            double time = Double.parseDouble(parts[3]);
-
-            Intersection start = intersections.get(fromId);
-            Intersection end = intersections.get(toId);
-            Road road = new Road(start, end, length, time);
-            roads.add(road);
+            BlockGroup blockGroup = new BlockGroup(id, population, lat, lon);
+            blockGroups.add(blockGroup);
         }
         sc.close();
+    }
+
+    public Intersection nearestIntersection(double lat, double lon) {
+        Intersection best = null;
+        double bestDistance = Double.MAX_VALUE;
+
+        for (Intersection i : intersections.values()) {
+            double dy = (i.getLat() - lat) * 111000;
+            double dx = (i.getLon() - lon) * 111000 * Math.cos(Math.toRadians(lat));
+            double distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < bestDistance) {
+                bestDistance = distance;
+                best = i;
+            }
+        }
+        return best;
+    }
+
+    public void connectBlockGroups() {
+        for (BlockGroup bg : blockGroups) {
+            Intersection closest = nearestIntersection(bg.getLat(), bg.getLon());
+            bg.setNearest(closest);
+        }
+    }   
+    
+    private void setHospital(double lat, double lon) {
+        hospital = nearestIntersection(lat, lon);
+    }
+
+    public Intersection getHospital(){
+        return hospital;
+    }
+
+    public ArrayList<Road> getRoads(){
+        return roads;
+    }
+
+    public ArrayList<BlockGroup> getBlockGroups(){
+        return blockGroups;
+    }
+
+    public int getRoadCount(){
+        return roads.size();
+    }
+
+    public int getBlockGroupCount(){
+        return blockGroups.size();
     }
 
     //returning the number of intersections
     public int getIntersectionCount(){
         return intersections.size();
-        return intersections.size();
     }
 
 }
-
     
 
