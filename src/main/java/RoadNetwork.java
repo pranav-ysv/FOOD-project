@@ -111,7 +111,7 @@ public class RoadNetwork {
         }
     }   
     
-    private void setHospital(double lat, double lon) {
+    public void setHospital(double lat, double lon) {
         hospital = nearestIntersection(lat, lon);
     }
 

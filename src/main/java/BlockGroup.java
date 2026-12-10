@@ -5,7 +5,7 @@ public class BlockGroup {
     private double lon;
     private Intersection nearest;
 
-    public Blockgroup(String id, int population, double lat, double lon) {
+    public BlockGroup(String id, int population, double lat, double lon) {
         this.id = id;
         this.population = population;
         this.lat = lat;
@@ -28,7 +28,7 @@ public class BlockGroup {
         return lon;
     }
 
-    public Interesection getNearest() {
+    public Intersection getNearest() {
         return nearest;
     }
 
