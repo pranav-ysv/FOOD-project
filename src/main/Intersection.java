@@ -14,10 +14,10 @@ public class Intersection {
     public long getId() {
         return id;
     }
-    public long getLat() {
+    public double getLat() {
         return lat;
     }
-    public long getLon() {
+    public double getLon() {
         return lon;
     }
 
