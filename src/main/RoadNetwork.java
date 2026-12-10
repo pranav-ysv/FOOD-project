@@ -66,9 +66,34 @@ public class RoadNetwork {
         sc.close();
     }
 
+
+    public void loadBlockGroups(String path) throws FileNotFoundException {
+        File file = new File(path);
+        Scanner sc = new Scanner(file);
+        sc.nextLine();
+
+        while (sc.hasNextLine()) {
+            String line = sc.nextLine();
+            String[] parts = line.split(",");
+            string id = parts[0];
+            int population = Integer.parseInt(parts[1]);
+
+            long fromId = Long.parseLong(parts[0]);
+            long toId = Long.parseLong(parts[1]);
+            double length = Double.parseDouble(parts[2]);
+            double time = Double.parseDouble(parts[3]);
+
+            Intersection start = intersections.get(fromId);
+            Intersection end = intersections.get(toId);
+            Road road = new Road(start, end, length, time);
+            roads.add(road);
+        }
+        sc.close();
+    }
+
     //returning the number of intersections
     public int getIntersectionCount(){
-        return size();
+        return intersections.size();
         return intersections.size();
     }
 
