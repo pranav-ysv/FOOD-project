@@ -18,6 +18,7 @@ public class Main {
         System.out.println("Block Group Count: " + network.getBlockGroupCount());
 
         System.out.println("Hospital at: " + network.getHospital());
+        DriveTimes.printDriveTimes(network);
     }
     
 }
