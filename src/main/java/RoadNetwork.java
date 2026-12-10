@@ -140,6 +140,10 @@ public class RoadNetwork {
         return intersections.size();
     }
 
+    public ArrayList<Intersection> getIntersections() {
+        return new ArrayList<>(intersections.values());
+    }
+
 }
     
 

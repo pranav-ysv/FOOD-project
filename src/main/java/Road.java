@@ -1,3 +1,5 @@
+
+//one road segment betwen 2 intersections
 public class Road {
     private Intersection start;
     private Intersection end;
@@ -7,6 +9,7 @@ public class Road {
     private double flow;
     private boolean isRemoved;
 
+    //cerates a road frm one row of roads.csv and every roads starts equally thickl
     public Road (Intersection start, Intersection end, double lengthMeters, double timeSeconds) {
         this.start = start;
         this.end = end; 
@@ -18,6 +21,7 @@ public class Road {
         isRemoved = false;
     } 
 
+    //getters so other classes can use them
     public Intersection getStart() {
         return start;
     }
@@ -46,7 +50,9 @@ public class Road {
         return isRemoved;
     }
 
-    public void setConductivtys(double conductivity) {
+
+    //setters
+    public void setConductivity(double conductivity) {
         this.conductivity = conductivity;
     }
 
@@ -58,6 +64,8 @@ public class Road {
         this.isRemoved = isRemoved;
     }
 
+
+    //how easily flow passes through
     public double getConductance() {
         return conductivity / lengthMeters;
     }
